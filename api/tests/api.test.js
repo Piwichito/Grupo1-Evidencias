@@ -73,14 +73,15 @@ describe('POST /api/pedidos', () => {
     expect(r.headers.location).toBe(`/api/pedidos/${r.body.id}`);
   });
 
-  test('sin el encabezado X-Rol responde 400', async () => {
-    const r = await request(app).post('/api/pedidos').send({ mesa: 1, items: [] });
-    expect(r.status).toBe(400);
-    expect(r.body.error.detalles[0]).toMatch(/X-Rol/);
+  test('sin el encabezado X-Rol responde 401 (no autenticado)', async () => {
+    const r = await request(app).post('/api/pedidos').send({ mesa: 5, items: [] });
+    expect(r.status).toBe(401);
+    expect(r.body.error.codigo).toBe('NO_AUTENTICADO');
+    expect(r.body.error.mensaje).toMatch(/X-Rol/);
   });
 
-  test('con un rol desconocido responde 400', async () => {
-    expect((await crearPedido(undefined, 'gerente')).status).toBe(400);
+  test('con un rol desconocido responde 401', async () => {
+    expect((await crearPedido(undefined, 'gerente')).status).toBe(401);
   });
 
   test('el cocinero recibe 403', async () => {

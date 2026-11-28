@@ -10,7 +10,13 @@ const puedeGestionarCarta = (rol) => rol === 'administrador';
 // ¿Puede este rol cambiar un pedido de "actual" a "nuevo"?
 // (La validez del flujo se comprueba aparte, en el servicio.)
 function puedeCambiarEstado(rol, actual, nuevo) {
-  if (nuevo === ESTADOS.ANULADO) return rol !== 'cocinero';
+  // Anular (corrección AA3): el administrador puede anular cualquier pedido abierto;
+  // el mozo solo puede anular un pedido recién recibido, antes de que cocina lo empiece.
+  if (nuevo === ESTADOS.ANULADO) {
+    if (rol === 'administrador') return true;
+    if (rol === 'mozo') return actual === ESTADOS.RECIBIDO;
+    return false;
+  }
   if (rol === 'administrador') return true;
   if (rol === 'cocinero') {
     return (
