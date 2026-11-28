@@ -41,10 +41,13 @@ describe('Permisos por rol', () => {
     expect(puedeCambiarEstado('mozo', 'recibido', 'en_preparacion')).toBe(false);
   });
 
-  test('anular: mozo y administrador sí, cocinero no', () => {
+  test('anular: mozo solo si está recibido, administrador sí, cocinero no', () => {
     expect(puedeCambiarEstado('mozo', 'recibido', 'anulado')).toBe(true);
     expect(puedeCambiarEstado('administrador', 'listo', 'anulado')).toBe(true);
     expect(puedeCambiarEstado('cocinero', 'recibido', 'anulado')).toBe(false);
+    // AA3: el mozo ya no puede anular un pedido que está en cocina.
+    expect(puedeCambiarEstado('mozo', 'en_preparacion', 'anulado')).toBe(false);
+    expect(puedeCambiarEstado('administrador', 'en_preparacion', 'anulado')).toBe(true);
   });
 
   test('el administrador puede realizar cualquier avance', () => {
