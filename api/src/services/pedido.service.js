@@ -64,6 +64,7 @@ class PedidoService {
       total,
       estado: ESTADOS.RECIBIDO,
       fecha: this.reloj(),
+      historial: [{ estado: ESTADOS.RECIBIDO, rol, fecha: this.reloj() }],
     });
   }
 
@@ -83,7 +84,13 @@ class PedidoService {
     }
 
     // Actualización condicionada al estado leído: si otro usuario lo cambió antes, no se pisa.
-    const actualizado = await this.pedidoRepo.actualizarEstado(id, pedido.estado, nuevo);
+    const actualizado = await this.pedidoRepo.actualizarEstado({
+      id,
+      estadoEsperado: pedido.estado,
+      nuevoEstado: nuevo,
+      rol,
+      fecha: this.reloj(),
+    });
     if (!actualizado) {
       throw conflicto('El pedido fue modificado por otro usuario. Actualiza la lista e inténtalo de nuevo');
     }

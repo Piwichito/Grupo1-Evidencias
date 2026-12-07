@@ -7,6 +7,7 @@ import '../providers/menu_provider.dart';
 import '../providers/pedidos_provider.dart';
 import 'bienvenida_screen.dart';
 import 'carta_screen.dart';
+import 'estado_servidor_screen.dart';
 import 'lista_pedidos_screen.dart';
 import 'nuevo_pedido_screen.dart';
 
@@ -63,6 +64,12 @@ class _MenuPrincipalScreenState extends State<MenuPrincipalScreen> {
         titulo: 'Carta del menú',
         icono: Icons.menu_book,
         pantalla: const CartaScreen(),
+      ),
+      // AA4: permite comprobar desde el celular que la app llega a la API.
+      _Opcion(
+        titulo: 'Estado del servidor',
+        icono: Icons.wifi_tethering,
+        pantalla: const EstadoServidorScreen(),
       ),
     ];
 

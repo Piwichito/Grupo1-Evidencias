@@ -78,7 +78,7 @@ class _DetallePedidoScreenState extends State<DetallePedidoScreen> {
   Widget _construirDetalle(Pedido pedido, bool enviando) {
     final siguiente = pedido.estado.siguiente;
     final puedeAvanzar = Sesion.rol.puedeAvanzarDesde(pedido.estado);
-    final puedeAnular = pedido.estado.estaAbierto && Sesion.rol.puedeAnular;
+    final puedeAnular = Sesion.rol.puedeAnularDesde(pedido.estado);
 
     return ListView(
       padding: const EdgeInsets.all(16),

@@ -98,3 +98,17 @@ api/
 3. **Root Directory:** `api` · **Build Command:** `npm install` · **Start Command:** `npm start`.
 4. En *Environment* agrega `MONGODB_URI` (tu cadena de Atlas) y `DB_MODE=mongo`.
 5. Al terminar tendrás una URL como `https://sabor-pedidos-api.onrender.com`. El plan gratuito se "duerme" tras unos minutos sin uso: la primera petición puede tardar ~1 minuto.
+
+
+## Despliegue en Render (AA4)
+Para que el APK funcione en cualquier celular, la API se publica en Render (plan gratuito):
+1. Sube el repositorio a GitHub **sin** el archivo `.env` (ya está en `.gitignore`).
+2. En https://render.com: **New > Web Service**, elige el repositorio y configura:
+   - Root Directory: `api`
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+   - Environment Variables: `DB_MODE=mongo` y `MONGODB_URI=<cadena de conexión de Atlas>`
+3. En MongoDB Atlas, **Network Access**: agrega `0.0.0.0/0` (Render no tiene una IP fija).
+4. Comprueba `https://<tu-servicio>.onrender.com/api/health`.
+
+El plan gratuito se "duerme" tras 15 minutos sin uso: la primera petición puede tardar cerca de un minuto (la app espera hasta 30 segundos y muestra un mensaje claro).

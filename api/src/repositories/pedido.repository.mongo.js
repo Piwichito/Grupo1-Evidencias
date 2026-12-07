@@ -18,6 +18,7 @@ const aDto = (doc) => ({
     subtotal: i.subtotal,
   })),
   total: doc.total,
+  historial: doc.historial.map((h) => ({ estado: h.estado, rol: h.rol, fecha: h.fecha.toISOString() })),
   creadoEn: doc.creadoEn.toISOString(),
   actualizadoEn: doc.actualizadoEn.toISOString(),
 });
@@ -43,8 +44,13 @@ class PedidoRepositoryMongo {
   }
 
   // Solo actualiza si el pedido sigue en "estadoEsperado" (evita que dos usuarios se pisen).
-  async actualizarEstado(id, estadoEsperado, nuevoEstado) {
-    const doc = await Pedido.findOneAndUpdate({ _id: id, estado: estadoEsperado }, { estado: nuevoEstado }, { new: true });
+  // Además agrega una línea al historial con el rol y la fecha del cambio.
+  async actualizarEstado({ id, estadoEsperado, nuevoEstado, rol, fecha }) {
+    const doc = await Pedido.findOneAndUpdate(
+      { _id: id, estado: estadoEsperado },
+      { $set: { estado: nuevoEstado }, $push: { historial: { estado: nuevoEstado, rol, fecha } } },
+      { new: true }
+    );
     return doc ? aDto(doc) : null;
   }
 }
